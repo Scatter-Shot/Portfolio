@@ -1,6 +1,9 @@
 @theme {
-  --font-p4-display: 'Impact', 'Arial Black', system-ui, sans-serif;
-  --font-p4-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: var(--font-anton), 'Impact', 'Arial Black', system-ui, sans-serif;
+  --font-p4-display: var(--font-anton), 'Impact', 'Arial Black', system-ui, sans-serif;
+  --font-sans: var(--font-space), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-p4-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --color-p4yellow: #FFE600;
   --color-p4yellow-bright: #FFF000;
   --color-p4orange: #FF6600;
@@ -9,37 +12,99 @@
 }
 
 :root {
-  --alpha-yellow: #FFE600;
-  --alpha-yellow-bright: #FFF000;
-  --alpha-orange: #FF6600;
-  --alpha-black: #0c0b05;
-  --alpha-dark: #16150a;
-  --alpha-white: #FFFFFF;
+  --nx-bg: #FFE600;
+  --nx-bg-secondary: #FFF000;
+  --nx-surface: #0c0b05;
+  --nx-surface-elevated: #18160a;
+  --nx-surface-deep: #070602;
+  --nx-accent: #FF6600;
+  --nx-accent-text: #A83200;
+  --nx-accent-contrast: #0c0b05;
+  --nx-highlight: #FFE600;
+  --nx-highlight-ink: #0c0b05;
+  --nx-hero-box: #FFFFFF;
+  --nx-hero-ink: #0c0b05;
+  --nx-text-main: #0c0b05;
+  --nx-text-muted: #554700;
+  --nx-text-card: #FFFFFF;
+  --nx-text-card-muted: #D4D4C8;
+  --nx-border: #0c0b05;
+  --nx-border-accent: rgba(255, 230, 0, 0.38);
+  --nx-shadow: #0c0b05;
+  --nx-shadow-accent: #FF6600;
+  --nx-glow: rgba(255, 230, 0, 0.35);
+  --nx-skew: -8deg;
+  --nx-skew-rev: 8deg;
+  --nx-panel-skew: -2.5deg;
+  --nx-panel-skew-rev: 2.5deg;
+  --nx-font-slant: -5deg;
+  --nx-cursor-ring: #0c0b05;
+  --nx-cursor-hover: #FF6600;
+  --nx-cursor-fill: rgba(255, 230, 0, 0.22);
+  --nx-scroll-track: #0c0b05;
+  --nx-scroll-thumb: #FFE600;
 }
 
-/* Alpha Protocol Display Font */
+/* Display Typography — kinetic forward slant blended with tilted frames */
 .font-p4-display {
-  font-family: 'Impact', 'Arial Black', system-ui, sans-serif;
-  letter-spacing: 0.04em;
+  font-family: var(--font-anton), 'Impact', 'Arial Black', system-ui, sans-serif;
+  letter-spacing: 0.045em;
   text-transform: uppercase;
+  transform: skewX(var(--nx-font-slant, -5deg));
+  transform-origin: center center;
 }
 
-/* Tactical Angle Skews */
+.font-p4-display .font-p4-display {
+  transform: none;
+}
+
+/* Compact Buttons / Badges Slant */
 .p4-skew {
-  transform: skewX(-8deg);
+  transform: skewX(var(--nx-skew, -8deg));
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .p4-skew-reverse {
-  transform: skewX(8deg);
+  transform: skewX(var(--nx-skew-rev, 8deg));
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tall Architectural Card Panels — clean slant with guaranteed interior clearance */
+.nx-panel {
+  transform: skewX(var(--nx-panel-skew, -2.5deg));
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+.nx-panel-inner {
+  transform: skewX(var(--nx-panel-skew-rev, 2.5deg));
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Slanted Inline Tag/Badge Accent */
+.nx-tag-slant {
+  transform: skewX(var(--nx-font-slant, -5deg));
+  display: inline-block;
+}
+
+/* Authentic CRT Phosphor Scanlines */
+.crt-scanlines {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.28) 50%,
+    rgba(0, 0, 0, 0.28) 100%
+  );
+  background-size: 100% 4px;
 }
 
 /* Tactical Houndstooth Pattern */
 .bg-houndstooth {
   background-color: #0c0b05;
-  background-image: 
-    linear-gradient(45deg, #1f1d0d 25%, transparent 25%), 
-    linear-gradient(-45deg, #1f1d0d 25%, transparent 25%), 
-    linear-gradient(45deg, transparent 75%, #1f1d0d 75%), 
-    linear-gradient(-45deg, transparent 75%, #1f1d0d 75%);
+  background-image:
+    linear-gradient(45deg, #25220e 25%, transparent 25%),
+    linear-gradient(-45deg, #25220e 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #25220e 75%),
+    linear-gradient(-45deg, transparent 75%, #25220e 75%);
   background-size: 16px 16px;
   background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
 }
@@ -83,33 +148,45 @@
 
 /* Subtle Static Overlay Animation */
 @keyframes tv-flicker {
-  0% { opacity: 0.8; }
+  0% { opacity: 0.85; }
   50% { opacity: 1; }
-  100% { opacity: 0.8; }
+  100% { opacity: 0.85; }
 }
 
 .animate-tv-flicker {
   animation: tv-flicker 0.15s infinite;
 }
 
-/* Click Pop Animation */
-@keyframes p4-click-burst {
+/* Click Burst Ripple Animation */
+@keyframes nx-click-burst {
   0% {
-    transform: scale(0.3) rotate(0deg);
-    opacity: 1;
-    border-width: 3px;
+    transform: translate(-50%, -50%) scale(0.25) rotate(0deg);
+    opacity: 0.95;
   }
   100% {
-    transform: scale(2.4) rotate(45deg);
+    transform: translate(-50%, -50%) scale(2.6) rotate(45deg);
     opacity: 0;
-    border-width: 1px;
   }
 }
 
-.p4-ripple-effect {
-  position: absolute;
-  border: 3px solid #0c0b05;
-  background: rgba(255, 230, 0, 0.3);
-  animation: p4-click-burst 0.4s cubic-bezier(0.15, 0.9, 0.3, 1) forwards;
+.nx-ripple-effect {
+  position: fixed;
+  width: 28px;
+  height: 28px;
+  border: 2.5px solid var(--nx-accent, #FF6600);
+  background: var(--nx-cursor-fill, rgba(255, 230, 0, 0.25));
+  box-shadow: 0 0 14px var(--nx-glow, rgba(255, 230, 0, 0.4));
+  animation: nx-click-burst 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   pointer-events: none;
+  z-index: 98;
+}
+
+/* Marquee Scan Sweep */
+@keyframes nx-scan-sweep {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(220%) skewX(-18deg); }
+}
+
+.nx-shimmer-sweep {
+  animation: nx-scan-sweep 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }

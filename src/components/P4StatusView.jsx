@@ -1,170 +1,294 @@
 "use client";
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { sound } from '@/utils/soundEngine';
 import SocialStatsRadar from './SocialStatsRadar';
-import { Shield, Zap, Sparkles, Award, User, Code2, Terminal, Cpu } from 'lucide-react';
+import ViewHeader from './ViewHeader';
+import { DISCIPLINES, COMBAT_STATS } from '@/data/portfolioData';
+import { Zap, User, Terminal, Copy, Check } from 'lucide-react';
 
-const DISCIPLINES = [
-  { name: 'LOW-LEVEL C++', focus: 'CORE SYSTEMS', desc: 'Simulations, Memory Safety, RAII & SIMD' },
-  { name: 'MODERN FRONTEND', focus: 'NEXT.JS / REACT', desc: 'SSR, Micro-interactions, Zustand & State' },
-  { name: 'GRAPHICS & SHADERS', focus: 'OPENGL / GLSL', desc: 'Dynamic Shaders, Procedural Noise & Lighting' },
-  { name: 'MOTION CHOREOGRAPHY', focus: 'TACTILE UX', desc: 'Framer Motion, GSAP & Web Audio API' },
-  { name: 'ALGORITHMS & MATH', focus: 'COMPUTATIONAL', desc: 'Spatial Hashing, Pathfinding & Data Structs' },
-  { name: 'SOFTWARE ARCHITECTURE', focus: 'ENGINEERING', desc: 'Modular Component Trees & CI/CD Pipelines' },
-];
+export default function P4StatusView({ onBack, onNavigate }) {
+  const [selectedDisc, setSelectedDisc] = useState(0);
+  const [copiedBio, setCopiedBio] = useState(false);
 
-export default function P4StatusView({ onBack }) {
-  const combatStats = [
-    { label: 'ST [STRENGTH]', val: 95, desc: 'C++ Systems Architecture & Low-Level Memory' },
-    { label: 'MA [MAGIC]', val: 94, desc: 'Modern Frontend React/Next.js & Dynamic Frameworks' },
-    { label: 'EN [ENDURANCE]', val: 92, desc: 'Reliable Test Coverage & Production Stability' },
-    { label: 'AG [AGILITY]', val: 96, desc: 'Kinetic UI Animations, GSAP & Rapid Prototyping' },
-    { label: 'LU [LUCK]', val: 88, desc: 'Algorithmic Optimization & Problem Solving' },
-  ];
+  const handleCopyBio = () => {
+    sound.playSelect();
+    const summary =
+      'Varun Kumar Kaushik — CSE 2nd Year @ ABES Engineering College. Systems & Frontend Architect building C++ game engines (OpenGL/GLSL) and kinetic React/Next.js web experiences.';
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(summary).catch(() => {});
+    }
+    setCopiedBio(true);
+    setTimeout(() => setCopiedBio(false), 2000);
+  };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 14, scale: 0.99 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -10, scale: 0.99 }}
-      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-      className="w-full max-w-5xl text-black ml-auto pb-6 will-change-transform"
-    >
-      {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-3 sm:border-b-4 border-black pb-2.5 sm:pb-3 mb-4 sm:mb-5">
-        <div className="flex items-center gap-2.5 sm:gap-3">
-          <div className="w-3 sm:w-4 h-7 sm:h-8 bg-[#FF6600] border-2 border-black flex-shrink-0" />
-          <div>
-            <span className="font-mono text-[10px] sm:text-xs font-black tracking-widest text-[#0c0b05] uppercase block leading-tight">
-              NEXUS PROTOCOL // OPERATIVE DOSSIER
-            </span>
-            <h2 className="text-3xl sm:text-4xl md:text-6xl font-display font-p4-display text-[#0c0b05] leading-none mt-0.5">
-              STATUS <span className="text-[#FF6600] text-2xl sm:text-3xl">/ LEVEL 99</span>
-            </h2>
-          </div>
-        </div>
-
-        <button
-          onClick={() => { sound.playBack(); onBack(); }}
-          onMouseEnter={() => sound.playHover()}
-          className="px-5 sm:px-8 py-1.5 sm:py-2 border-3 sm:border-4 border-black bg-[#0c0b05] text-[#FFE600] hover:bg-[#FF6600] hover:text-white font-display font-p4-display text-base sm:text-xl p4-skew transition-all shadow-[4px_4px_0px_#0c0b05] sm:shadow-[6px_6px_0px_#0c0b05] self-end sm:self-auto"
-        >
-          <span className="block p4-skew-reverse font-black tracking-widest">
-            ESC // BACK
-          </span>
-        </button>
-      </div>
+    <div className="w-full max-w-5xl ml-auto pb-6 will-change-transform">
+      <ViewHeader
+        eyebrow="NEXUS PROTOCOL // OPERATIVE DOSSIER"
+        title="STATUS"
+        accentTitle="/ LEVEL 99"
+        activeTab="STATUS"
+        onNavigate={onNavigate}
+        onBack={onBack}
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
-        
-        {/* Left Column: Engineer ID Card & Discipline Matrix */}
-        <div className="lg:col-span-6 space-y-3.5 sm:space-y-4">
-          
+        {/* Left Column: Engineer ID Card & Interactive Discipline Matrix */}
+        <div className="lg:col-span-6 space-y-4">
           {/* Main ID Card */}
-          <div className="bg-[#0c0b05] text-[#FFE600] border-3 sm:border-4 border-black p-4 sm:p-5 md:p-6 p4-skew shadow-[6px_6px_0px_#FF6600] sm:shadow-[8px_8px_0px_#FF6600]">
-            <div className="p4-skew-reverse">
-              {/* ID Header */}
-              <div className="flex justify-between items-center border-b-2 border-[#FFE600]/30 pb-2 mb-3">
-                <div className="flex items-center gap-2 font-mono text-xs text-white">
-                  <User size={15} className="text-[#FF6600]" />
-                  <span>ABES ENGINEERING COLLEGE // CSE</span>
+          <motion.div
+            initial={{ opacity: 0, x: -16 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div
+              className="border-3 sm:border-4 px-7 sm:px-9 md:px-10 py-5 sm:py-6 nx-panel transition-colors duration-300"
+              style={{
+                backgroundColor: 'var(--nx-surface)',
+                color: 'var(--nx-highlight)',
+                borderColor: 'var(--nx-border)',
+                boxShadow: '7px 7px 0px var(--nx-shadow-accent)',
+              }}
+            >
+              <div className="nx-panel-inner">
+                <div
+                  className="flex justify-between items-center border-b-2 pb-2 mb-3 gap-2"
+                  style={{ borderColor: 'var(--nx-border-accent)' }}
+                >
+                  <div className="flex items-center gap-2 font-mono text-[11px] sm:text-xs text-white min-w-0">
+                    <User size={15} style={{ color: 'var(--nx-accent)' }} className="flex-shrink-0" />
+                    <span className="truncate">ABES ENGINEERING COLLEGE // CSE</span>
+                  </div>
+                  <span
+                    className="font-mono text-[9px] sm:text-[10px] px-2 py-0.5 font-black flex-shrink-0 nx-tag-slant"
+                    style={{
+                      backgroundColor: 'var(--nx-highlight)',
+                      color: 'var(--nx-highlight-ink)',
+                    }}
+                  >
+                    2ND YEAR
+                  </span>
                 </div>
-                <span className="font-mono text-[9px] sm:text-[10px] bg-[#FFE600] text-black px-1.5 py-0.5 font-bold">
-                  2ND YEAR
-                </span>
-              </div>
 
-              <h3 className="font-display font-p4-display text-3xl sm:text-4xl text-white tracking-wider leading-tight">
-                VARUN KUMAR KAUSHIK
-              </h3>
-              <p className="font-mono text-xs text-gray-300 mt-1 mb-3">
-                SYSTEMS ARCHITECT // FRONTEND SPECIALIST
-              </p>
-
-              <p className="font-mono text-xs text-gray-200 leading-relaxed bg-[#1a1708] p-3 border-l-4 border-[#FFE600] mb-4">
-                Specialized in building high-performance C++ game architectures and reactive, animated frontend web platforms. Blends deep computational theory with playful, tactile user experiences.
-              </p>
-
-              {/* Primary Directives */}
-              <div className="border-t border-[#FFE600]/20 pt-3 space-y-1 font-mono text-xs">
-                <div className="flex justify-between">
-                  <span className="text-gray-400">PRIMARY FOCUS:</span>
-                  <span className="text-[#FFE600] font-bold">C++ & REACT PLATFORMS</span>
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <h3 className="font-display font-p4-display text-3xl sm:text-4xl text-white tracking-wider leading-tight">
+                      VARUN KUMAR KAUSHIK
+                    </h3>
+                    <p className="font-mono text-xs text-gray-300 mt-1 mb-3">
+                      SYSTEMS ARCHITECT // FRONTEND SPECIALIST
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    data-cursor="COPY"
+                    onClick={handleCopyBio}
+                    className="px-2.5 py-1 border font-mono text-[9px] font-black uppercase flex items-center gap-1 transition-all flex-shrink-0 nx-tag-slant"
+                    style={{
+                      backgroundColor: copiedBio ? '#10B981' : 'var(--nx-surface-elevated)',
+                      color: copiedBio ? '#000000' : 'var(--nx-highlight)',
+                      borderColor: 'var(--nx-border-accent)',
+                    }}
+                  >
+                    {copiedBio ? <Check size={11} /> : <Copy size={11} />}
+                    {copiedBio ? 'COPIED' : 'COPY BIO'}
+                  </button>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-400">CORE COMPETENCY:</span>
-                  <span className="text-white font-bold">GAME ENGINES & KINETIC UI</span>
-                </div>
-              </div>
-            </div>
-          </div>
 
-          {/* Engineering Disciplines Matrix */}
-          <div className="bg-[#0c0b05] border-3 sm:border-4 border-black p-3.5 sm:p-4 p4-skew shadow-[6px_6px_0px_#0c0b05] sm:shadow-[8px_8px_0px_#0c0b05]">
-            <div className="p4-skew-reverse">
-              <div className="flex items-center justify-between border-b-2 border-[#FFE600]/30 pb-2 mb-3">
-                <div className="flex items-center gap-2 font-mono text-xs text-[#FFE600] font-bold uppercase">
-                  <Terminal size={16} className="text-[#FF6600]" />
-                  <span>ENGINEERING DISCIPLINES & PROTOCOLS</span>
-                </div>
-                <span className="text-[9px] font-mono bg-[#FFE600] text-black px-1.5 py-0.2 font-black">
-                  VERIFIED
-                </span>
-              </div>
+                <p
+                  className="font-mono text-xs text-gray-200 leading-relaxed p-3 border-l-4 mb-4"
+                  style={{
+                    backgroundColor: 'var(--nx-surface-elevated)',
+                    borderColor: 'var(--nx-highlight)',
+                  }}
+                >
+                  Specialized in building high-performance C++ game architectures and reactive,
+                  animated frontend web platforms. Blends deep computational theory with playful,
+                  tactile user experiences.
+                </p>
 
-              {/* Grid */}
-              <div className="grid grid-cols-2 gap-2 font-mono text-xs">
-                {DISCIPLINES.map((d, i) => (
-                  <div key={i} className="bg-[#18160a] p-2 border border-[#FFE600]/25 flex flex-col justify-between">
-                    <div>
-                      <span className="text-white font-bold block text-[11px] leading-tight truncate">
-                        {d.name}
-                      </span>
-                      <span className="text-[8px] sm:text-[9px] text-[#FFE600] font-bold block mt-0.5">
-                        {d.focus}
-                      </span>
-                    </div>
-                    <span className="text-[8px] text-gray-400 block mt-1 leading-tight">
-                      {d.desc}
+                <div
+                  className="border-t pt-3 space-y-1.5 font-mono text-xs"
+                  style={{ borderColor: 'var(--nx-border-accent)' }}
+                >
+                  <div className="flex justify-between gap-3">
+                    <span className="text-gray-400 flex-shrink-0">PRIMARY FOCUS:</span>
+                    <span className="font-bold text-right" style={{ color: 'var(--nx-highlight)' }}>
+                      C++ &amp; REACT PLATFORMS
                     </span>
                   </div>
-                ))}
+                  <div className="flex justify-between gap-3">
+                    <span className="text-gray-400 flex-shrink-0">CORE COMPETENCY:</span>
+                    <span className="text-white font-bold text-right">GAME ENGINES &amp; KINETIC UI</span>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
+          </motion.div>
 
+          {/* Interactive Engineering Disciplines Matrix */}
+          <motion.div
+            initial={{ opacity: 0, x: -16 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.3, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div
+              className="border-3 sm:border-4 px-7 sm:px-9 md:px-10 py-4 sm:py-5 nx-panel transition-colors duration-300"
+              style={{
+                backgroundColor: 'var(--nx-surface)',
+                borderColor: 'var(--nx-border)',
+                boxShadow: '7px 7px 0px var(--nx-shadow)',
+              }}
+            >
+              <div className="nx-panel-inner">
+              <div
+                className="flex items-center justify-between border-b-2 pb-2 mb-3"
+                style={{ borderColor: 'var(--nx-border-accent)' }}
+              >
+                <div
+                  className="flex items-center gap-2 font-mono text-xs font-bold uppercase"
+                  style={{ color: 'var(--nx-highlight)' }}
+                >
+                  <Terminal size={16} style={{ color: 'var(--nx-accent)' }} />
+                  <span>ENGINEERING DISCIPLINES</span>
+                </div>
+                <span
+                  className="text-[9px] font-mono px-1.5 py-0.5 font-black"
+                  style={{
+                    backgroundColor: 'var(--nx-highlight)',
+                    color: 'var(--nx-highlight-ink)',
+                  }}
+                >
+                  INTERACTIVE
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-xs">
+                {DISCIPLINES.map((d, i) => {
+                  const active = selectedDisc === i;
+                  return (
+                    <button
+                      key={d.name}
+                      type="button"
+                      data-cursor="INSPECT"
+                      onClick={() => {
+                        sound.playSelect();
+                        setSelectedDisc(i);
+                      }}
+                      onMouseEnter={() => sound.playHover()}
+                      className="text-left p-2.5 border transition-all flex flex-col justify-between"
+                      style={{
+                        backgroundColor: active
+                          ? 'var(--nx-highlight)'
+                          : 'var(--nx-surface-elevated)',
+                        color: active ? 'var(--nx-highlight-ink)' : 'var(--nx-text-card)',
+                        borderColor: active ? '#FFFFFF' : 'var(--nx-border-accent)',
+                      }}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-bold block text-[11px] leading-tight truncate">
+                          {d.name}
+                        </span>
+                        <span
+                          className="text-[9px] font-black px-1"
+                          style={{
+                            backgroundColor: active ? 'var(--nx-surface)' : 'rgba(0,0,0,0.45)',
+                            color: active ? 'var(--nx-highlight)' : 'var(--nx-accent)',
+                          }}
+                        >
+                          {d.level}%
+                        </span>
+                      </div>
+                      <span
+                        className="text-[9px] font-bold block mt-0.5"
+                        style={{
+                          color: active ? 'var(--nx-highlight-ink)' : 'var(--nx-highlight)',
+                        }}
+                      >
+                        {d.focus}
+                      </span>
+                      <span
+                        className="text-[9px] block mt-1 leading-tight opacity-85"
+                        style={{
+                          color: active ? 'var(--nx-highlight-ink)' : 'var(--nx-text-card-muted)',
+                        }}
+                      >
+                        {d.desc}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+              </div>
+            </div>
+          </motion.div>
         </div>
 
-        {/* Right Column: Core Competencies Pentagon & Attributes */}
-        <div className="lg:col-span-6 space-y-3.5 sm:space-y-4">
+        {/* Right Column: Dual-Mode Radar Pentagon & Animated Attribute Bars */}
+        <motion.div
+          initial={{ opacity: 0, x: 16 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.3, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-6 space-y-4"
+        >
           <SocialStatsRadar />
 
-          {/* Combat Attributes Gauge */}
-          <div className="bg-[#FFE600] border-3 sm:border-4 border-black p-3.5 sm:p-4 p4-skew shadow-[6px_6px_0px_#0c0b05] sm:shadow-[8px_8px_0px_#0c0b05]">
-            <div className="p4-skew-reverse">
-              <h4 className="font-display font-p4-display text-lg text-black tracking-wider mb-2.5 flex items-center gap-2">
-                <Zap size={17} className="text-[#FF6600]" />
+          {/* Combat Attributes Gauge with Animated Progress Meters */}
+          <div
+            className="border-3 sm:border-4 px-7 sm:px-9 md:px-10 py-4 sm:py-5 nx-panel transition-colors duration-300"
+            style={{
+              backgroundColor: 'var(--nx-highlight)',
+              color: 'var(--nx-highlight-ink)',
+              borderColor: 'var(--nx-border)',
+              boxShadow: '7px 7px 0px var(--nx-shadow)',
+            }}
+          >
+            <div className="nx-panel-inner">
+              <h4 className="font-display font-p4-display text-lg tracking-wider mb-2.5 flex items-center gap-2">
+                <Zap size={17} style={{ color: 'var(--nx-accent)' }} />
                 TECHNICAL PERFORMANCE ATTRIBUTES [LV. 99]
               </h4>
               <div className="space-y-1.5 font-mono text-xs">
-                {combatStats.map((st, i) => (
-                  <div key={i} className="bg-black text-white px-2.5 py-1.5 border border-black flex justify-between items-center">
-                    <div>
-                      <span className="font-bold text-[#FFE600] block text-xs">{st.label}</span>
-                      <span className="text-[9px] text-gray-300 block">{st.desc}</span>
+                {COMBAT_STATS.map((st, i) => (
+                  <div
+                    key={st.label}
+                    className="px-2.5 py-2 border border-black"
+                    style={{
+                      backgroundColor: 'var(--nx-surface)',
+                      color: 'var(--nx-text-card)',
+                    }}
+                  >
+                    <div className="flex justify-between items-center mb-1">
+                      <div>
+                        <span
+                          className="font-bold block text-xs"
+                          style={{ color: 'var(--nx-highlight)' }}
+                        >
+                          {st.label}
+                        </span>
+                        <span className="text-[9px] text-gray-300 block">{st.desc}</span>
+                      </div>
+                      <span className="font-display font-p4-display text-xl text-white ml-2 inline-block">
+                        {st.val}
+                      </span>
                     </div>
-                    <span className="font-display font-p4-display text-lg text-white ml-2">
-                      {st.val}
-                    </span>
+                    <div className="w-full h-1.5 bg-white/10 overflow-hidden">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={{ width: `${st.val}%` }}
+                        transition={{ duration: 0.55, delay: 0.1 + i * 0.06, ease: 'easeOut' }}
+                        className="h-full"
+                        style={{ backgroundColor: 'var(--nx-accent)' }}
+                      />
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
           </div>
-        </div>
-
+        </motion.div>
       </div>
-    </motion.div>
+    </div>
   );
 }

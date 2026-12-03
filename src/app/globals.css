@@ -1,21 +1,41 @@
 @import "tailwindcss";
 @import "./p4-styles.css";
+@import "./p3r-styles.css";
 
-/* Clean cursor hiding on pointer devices */
+/* Clean cursor hiding on fine-pointer devices */
 @media (hover: hover) and (pointer: fine) {
   *, *::before, *::after {
     cursor: none !important;
   }
 }
 
-/* Custom Persona 4 Scrollbar */
+/* Smooth theme-aware transitions on root surfaces */
+body,
+main {
+  background-color: var(--nx-bg, #FFE600);
+  color: var(--nx-text-main, #0c0b05);
+  transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Custom Theme-Reactive Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0c0b05;
+  background: var(--nx-scroll-track, #0c0b05);
 }
 ::-webkit-scrollbar-thumb {
-  background: #FFE600;
+  background: var(--nx-scroll-thumb, #FFE600);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow,
+  .animate-spin-reverse-slow,
+  .animate-pulse,
+  .animate-ping,
+  .animate-bounce {
+    animation: none !important;
+  }
 }

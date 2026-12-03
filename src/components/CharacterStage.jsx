@@ -36,13 +36,6 @@ const CHARACTERS = {
 export default function CharacterStage({ activeTab, activeChar = 'makoto', onSelectChar }) {
   const [selectedChar, setSelectedChar] = useState(activeChar);
 
-  // Synchronize if parent passes prop
-  useEffect(() => {
-    if (activeChar && CHARACTERS[activeChar]) {
-      setSelectedChar(activeChar);
-    }
-  }, [activeChar]);
-
   // Dynamic 2.5D Mouse Parallax
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -127,7 +120,7 @@ export default function CharacterStage({ activeTab, activeChar = 'makoto', onSel
               <div className="w-2.5 h-2.5 bg-cyan-400 p3r-star animate-pulse" />
               <div>
                 <span className="font-mono text-[9px] text-cyan-300 tracking-widest block uppercase">
-                  {currentChar.arcana} // {currentChar.title}
+                  {currentChar.arcana} {'//'} {currentChar.title}
                 </span>
                 <span className="font-display font-p3r-display text-xl md:text-2xl text-white tracking-wider leading-none">
                   {currentChar.name}
